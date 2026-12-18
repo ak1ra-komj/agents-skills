@@ -50,9 +50,14 @@
 # Log files created by default by the nohup command
 nohup.out
 
+# General configuration file and examples folder
+config/
+credentials/
+examples/
+
 ## LLM
-.agents/plans/*
-.agents/sessions/*
+.agents/plans/
+.agents/sessions/
 
 ## MkDocs
 site/
