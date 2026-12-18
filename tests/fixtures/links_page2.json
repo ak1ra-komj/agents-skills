@@ -1,0 +1,13 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "model-b",
+      "object": "model",
+      "name": "Model B"
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connect OpenCode Provider"
+  short_description: "Connect OpenAI-compatible relay providers in OpenCode"
+  default_prompt: "Use $connect-opencode-provider to connect an OpenAI-compatible relay provider in OpenCode and sync its models."

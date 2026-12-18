@@ -1,0 +1,13 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "model-a",
+      "object": "model",
+      "name": "Model A"
+    }
+  ],
+  "links": {
+    "next": "/v1/models?cursor=page2"
+  }
+}

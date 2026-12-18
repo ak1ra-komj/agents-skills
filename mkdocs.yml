@@ -15,6 +15,7 @@ site_dir: site
 
 exclude_docs: |
   **/agents/**
+  connect-opencode-provider/README.md
   developing-github-actions/README.md
 
 theme:
@@ -30,6 +31,9 @@ nav:
       - Agent Instruction Compressor: agent-instruction-compressor/SKILL.md
   - Commit and Summarize:
       - Commit and Summarize: commit-and-summarize/SKILL.md
+  - Connect OpenCode Provider:
+      - Connect OpenCode Provider: connect-opencode-provider/SKILL.md
+      - Relay Formats and Fallbacks: connect-opencode-provider/references/relay-formats.md
   - Developing Ansible:
       - Developing Ansible: developing-ansible/SKILL.md
       - Common Ansible Requirements: developing-ansible/references/common.md

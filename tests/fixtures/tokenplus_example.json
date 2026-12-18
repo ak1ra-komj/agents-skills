@@ -1,0 +1,1005 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "baidu/ernie-5.1",
+      "canonical_slug": "baidu/ernie-5.1",
+      "object": "model",
+      "name": "ERNIE 5.1",
+      "created": 1778284800,
+      "description": "文心大模型5.1将总参数压缩至约1/3、激活参数压缩至约1/2，仅使用业界同规模模型约6%的预训练成本即可实现同级别模型中的领先基础效果。",
+      "context_length": 128000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "baidu"
+    },
+    {
+      "id": "baidu/ernie-5.5-flash-preview",
+      "canonical_slug": "baidu/ernie-5.5-flash-preview",
+      "object": "model",
+      "name": "ERNIE 5.5 Flash Preview",
+      "created": 1794355200,
+      "description": "文心系列最新基础模型 ERNIE 5.5 Flash 的预览版本，全面优化编程、智能体、知识工作、深度研究能力。总参数 280B，每 token 激活 14B，支持 1M tokens 长上下文；全新架构兼顾智能水平与推理效率，每秒生成超过 200 tokens。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["stop"],
+      "owned_by": "baidu"
+    },
+    {
+      "id": "baidu/ernie-light-dt-1.0",
+      "canonical_slug": "baidu/ernie-light-dt-1.0",
+      "object": "model",
+      "name": "ERNIE Light DT 1.0",
+      "created": 1794355200,
+      "description": "结合百度搜索闪电大模型研发成果，引入百度文心独创的 BSA（Baidu Sparse Attention）稀疏注意力机制，通过反馈式历史压缩优化历史信息的存储与索引计算，在保持效果的同时大幅降低 KV 存储与计算开销，以更低成本支持更长上下文。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "baidu"
+    },
+    {
+      "id": "bytedance/seed-2.1-pro",
+      "canonical_slug": "bytedance/seed-2.1-pro",
+      "object": "model",
+      "name": "Seed 2.1 Pro",
+      "created": 1782172800,
+      "description": "Seed2.1 在通用 Agent 和代码工程两大方向上均有显著提升。面对高经济价值的办公任务和个人生活中的复杂咨询，模型能够稳定完成项目规划、文件处理、工具调用等多步骤任务，产出可落地结果，并在跨工具、跨环境场景下保持稳定交付。在代码工程方面，模型强化了端到端交付能力，能够在真实开发流程中更稳定地完成需求理解、代码实现、问题修复与结果验证。同时，该系列模型在知识、推理、多模态理解等基础能力上进一步提升，对复杂视觉信息和视频内容处理更准确，为 Agentic 场景、代码工程和前沿探索提供基础支撑。",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "bytedance"
+    },
+    {
+      "id": "bytedance/seed-2.1-turbo",
+      "canonical_slug": "bytedance/seed-2.1-turbo",
+      "object": "model",
+      "name": "Seed 2.1 Turbo",
+      "created": 1782172800,
+      "description": "Seed2.1 在通用 Agent 和代码工程两大方向上均有显著提升。面对高经济价值的办公任务和个人生活中的复杂咨询，模型能够稳定完成项目规划、文件处理、工具调用等多步骤任务，产出可落地结果，并在跨工具、跨环境场景下保持稳定交付。在代码工程方面，模型强化了端到端交付能力，能够在真实开发流程中更稳定地完成需求理解、代码实现、问题修复与结果验证。同时，该系列模型在知识、推理、多模态理解等基础能力上进一步提升，对复杂视觉信息和视频内容处理更准确，为 Agentic 场景、代码工程和前沿探索提供基础支撑。",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "bytedance"
+    },
+    {
+      "id": "deepseek/deepseek-v3.2",
+      "canonical_slug": "deepseek/deepseek-v3.2",
+      "object": "model",
+      "name": "DeepSeek V3.2",
+      "created": 1764547200,
+      "description": "DeepSeek-V3.2 是一款兼具高计算效率与卓越推理和 Agent 性能的模型。其方法建立在三大关键技术突破之上：DeepSeek 稀疏注意力（DSA），一种高效的注意力机制，在保持模型性能的同时显著降低了计算复杂性，并特别针对长上下文场景进行了优化；可扩展的强化学习框架，通过该框架，模型性能可与 GPT-5 相媲美，其高算力版本在推理能力上可与 Gemini-3.0-Pro 匹敌；以及大规模 Agent 任务合成管线，旨在将推理能力整合到工具使用场景中，从而提高在复杂交互环境中的指令遵循和泛化能力。该模型在 2025 年国际数学奥林匹克（IMO）和国际信息学奥林匹克（IOI）中取得了金牌表现。",
+      "context_length": 163840,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4-flash",
+      "canonical_slug": "deepseek/deepseek-v4-flash",
+      "object": "model",
+      "name": "DeepSeek V4 Flash",
+      "created": 1776988800,
+      "description": "DeepSeek-V4-Flash 是 DeepSeek 最新开源的混合专家（MoE）模型，总参数量达 2840 亿，推理时仅激活 130 亿参数，在保持极快推理速度的同时兼顾强大性能。原生支持 100 万 token 超长上下文，并提供 Non-Think、Think High、Think Max 三种推理模式，可按任务复杂度灵活切换，以 MIT 协议完全开放。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": null,
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4-flash-0731",
+      "canonical_slug": "deepseek/deepseek-v4-flash-0731",
+      "object": "model",
+      "name": "DeepSeek V4 Flash 0731",
+      "created": 1785456000,
+      "description": "DeepSeek-V4-Flash-0731 是 DeepSeek-V4-Flash 的官方正式版本，取代了预览版，并大幅增强了智能体（agentic）能力。其模型结构与 DeepSeek-V4-Flash-DSpark 相同，即附带了一个推测解码（speculative decoding）模块。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "max_tokens",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p",
+        "web_search_options"
+      ],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro",
+      "canonical_slug": "deepseek/deepseek-v4-pro",
+      "object": "model",
+      "name": "DeepSeek V4 Pro",
+      "created": 1776988800,
+      "description": "DeepSeek-V4-Pro 是 DeepSeek 旗舰级开源 MoE 模型，总参数量高达 1.6 万亿，推理时激活 490 亿参数，专为前沿推理、代码生成与 Agent 任务设计。原生支持 100 万 token 超长上下文，并提供三档推理模式；在 LiveCodeBench 和 Codeforces 等代码基准上达到顶尖水准，性能比肩主流闭源模型，以 MIT 协议完全开放",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": null,
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "canonical_slug": "deepseek/deepseek-v4-pro-0813",
+      "object": "model",
+      "name": "DeepSeek V4 Pro 0813",
+      "created": 1786579200,
+      "description": "DeepSeek-V4-Pro 支持灵活推理深度：简单任务用低深度，日常 Agent 工作流用高深度，复杂任务用最高深度。原生支持 OpenAI Responses API 接入，针对 Codex 优化、支持一键配置。V4 Pro 现已上线应用端与网页端，可通过“专家模式（Expert Mode）”使用，同时提供 API 访问。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash",
+      "object": "model",
+      "name": "DeepSeek V4.1 Flash",
+      "created": 1788998400,
+      "description": "DeepSeek-V4.1-Flash 是 DeepSeek 全新模型结构系列中最小尺寸的模型，552B 参数的 MoE 模型，采用 Causal-Encoder-Decoder 结构，输入激活8B，输出激活16B。支持1M上下文、384K最大输出，原生多模态视觉理解。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-1017",
+      "object": "model",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "created": 1792195200,
+      "description": "DeepSeek-V4.1-Flash-1017 是 DeepSeek-V4.1-Flash 的一次小版本更新，在推理、编程、Agent 任务及视觉基准测试等方面实现了显著提升。\n在性能增强的同时，新版本进一步缩短了任务执行时间和输出长度，让用户能够以更低的成本、更快的速度完成任务，并在多个 Agent 运行框架中推动性能与成本之间的帕累托最优边界。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["file", "image", "text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "max_tokens",
+        "reasoning_effort",
+        "temperature",
+        "tools",
+        "top_p"
+      ],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-1214",
+      "object": "model",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "created": 1797206400,
+      "description": "DeepSeek-V4.1-Flash-1214 是 DeepSeek V4.1 Flash 的最新版本更新（2026-12-14），Agent 能力全面提升，强化长程复杂任务执行能力，在 Terminal Bench、SWE-sweep、OSWorld 等基准上较上一版本显著提升。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "deepseek"
+    },
+    {
+      "id": "longcat-2.0",
+      "canonical_slug": "longcat-2.0",
+      "object": "model",
+      "name": "LongCat-2.0",
+      "created": 1782777600,
+      "description": "LongCat-2.0 是一款专为智能体工作负载设计的高性能基础模型。原生支持工具调用、多步推理和长上下文任务，在代码生成、自动化工作流和复杂指令执行方面表现优异。兼容 Claude Code、OpenClaw 等主流生产力工具。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "deepseek",
+        "instruct_type": "deepseek"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "meituan"
+    },
+    {
+      "id": "minimax/m3",
+      "canonical_slug": "minimax/m3",
+      "object": "model",
+      "name": "MiniMax-M3",
+      "created": 1780272000,
+      "description": "",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "minimax"
+    },
+    {
+      "id": "minimax/m3.1-flash",
+      "canonical_slug": "minimax/m3.1-flash",
+      "object": "model",
+      "name": "MiniMax M3.1 Flash",
+      "created": 1792368000,
+      "description": "",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "reasoning_effort",
+        "temperature",
+        "tools",
+        "top_p"
+      ],
+      "owned_by": "minimax"
+    },
+    {
+      "id": "minimax/m4",
+      "canonical_slug": "minimax/m4",
+      "object": "model",
+      "name": "MiniMax-M4",
+      "created": 1796256000,
+      "description": "MiniMax M4，一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型，也是我们迄今训练过的最智能的模型。在大部分我们能观测的任务上，包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4都站在了国内模型和开源模型的智能前沿。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens"],
+      "owned_by": "minimax"
+    },
+    {
+      "id": "moonshot-ai/kimi-k2.6",
+      "canonical_slug": "moonshot-ai/kimi-k2.6",
+      "object": "model",
+      "name": "Kimi K2.6",
+      "created": 1776643200,
+      "description": "Kimi K2.6 是月之暗面（Moonshot AI）开源的原生多模态智能体模型，在 HLE（含工具）、SWE-Bench Pro、BrowseComp 等多项主流榜单上取得开源最优水平。 模型采用 MoE 架构，总参数量 1T，激活参数 32B，支持 256K tokens 上下文，并通过 MoonViT 视觉编码器支持图像与视频输入。 K2.6 专为智能体场景优化：支持 4,000+ 次工具调用与超 12 小时持续自主执行；多智能体协作可扩展至 300 个并行子智能体 × 4,000 步，单次运行生成 100+ 文件；同时支持思考（Thinking）与即时（Instant）双推理模式，以及 Function Call 与多轮思维链保留能力",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "moonshot-ai"
+    },
+    {
+      "id": "moonshot-ai/kimi-k2.7-code",
+      "canonical_slug": "moonshot-ai/kimi-k2.7-code",
+      "object": "model",
+      "name": "Kimi K2.7 Code",
+      "created": 1781222400,
+      "description": "Kimi K2.7 Code 是一个专注于代码能力的 agentic 模型，基于 Kimi K2.6 构建。 相比 Kimi K2.6，它在真实世界的长链路编程任务上有显著提升，能够在复杂的软件工程工作流中实现更强的端到端任务完成能力；同时在 token 使用效率上也有所优化，与 Kimi K2.6 相比，推理token的使用量降低了约 30%。",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "moonshot-ai"
+    },
+    {
+      "id": "moonshot-ai/kimi-k3",
+      "canonical_slug": "moonshot-ai/kimi-k3",
+      "object": "model",
+      "name": "Kimi K3",
+      "created": 1784160000,
+      "description": "Kimi K3 是 Kimi 迄今能力最强的模型，拥有 2.8 万亿参数。它基于 Kimi 混合线性注意力机制（Kimi Delta Attention）和注意力残差（Attention Residuals）技术构建，原生支持视觉理解，并拥有 100 万 token 上下文窗口，面向软件工程、知识工作和深度推理等前沿智能场景而设计。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "moonshot-ai"
+    },
+    {
+      "id": "moonshot-ai/kimi-k3.1-pro",
+      "canonical_slug": "moonshot-ai/kimi-k3.1-pro",
+      "object": "model",
+      "name": "Kimi K3.1 Pro",
+      "created": 1792800000,
+      "description": "Kimi K3.1 Pro 是全新 K3.1 系列的第一个模型，也是Kimi迄今能力最强的 3 万亿级参数模型，支持 100 万上下文。K3.1 Pro 在代码、3D 创作、金融研究和其他长程 Agent 能力上的提升尤为显著。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning_effort",
+        "response_format",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "owned_by": "moonshot-ai"
+    },
+    {
+      "id": "qwen/qwen-3.6-plus",
+      "canonical_slug": "qwen/qwen-3.6-plus",
+      "object": "model",
+      "name": "Qwen 3.6 Plus",
+      "created": 1775001600,
+      "description": "Qwen3.6原生视觉语言系列Plus模型，展现出与当前顶尖前沿模型相媲美的卓越性能，模型效果相较3.5系列显著提升。模型在Agentic coding、前端编程、Vibe coding等代码能力、多模态万物识别、OCR、物体定位等能力上显著增强。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.7-flash",
+      "canonical_slug": "qwen/qwen-3.7-flash",
+      "object": "model",
+      "name": "Qwen 3.7 Flash",
+      "created": 1784592000,
+      "description": "Qwen3.7原生视觉语言系列Flash模型，相较3.6-Flash全面提升多模态理解与Agent执行能力。重点强化多模态基础能力、万物识别能力更强，真实世界感知与空间智能进一步提升，多模态Agent场景能力显著升级、端到端任务执行更稳定，多模态Coding能力优化、vibe coding体验更加流畅。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.7-max",
+      "canonical_slug": "qwen/qwen-3.7-max",
+      "object": "model",
+      "name": "Qwen 3.7 Max",
+      "created": 1779235200,
+      "description": "Qwen3.7系列中规模最大、综合能力最强的Max模型，当前开放纯文本模型能力供体验。Qwen3.7是面向智能体时代的新一代旗舰模型，核心优势在于智能体能力的广度与深度：在编程、办公与生产力、长周期自主执行方面均能出色胜任各项任务。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.7-plus",
+      "canonical_slug": "qwen/qwen-3.7-plus",
+      "object": "model",
+      "name": "Qwen 3.7 Plus",
+      "created": 1780272000,
+      "description": "Qwen3.7系列中高性价比Plus模型，在强大文本能力的基础上全面升级了视觉-语言能力，同时保持了在编码、工具使用和生产力工作流方面的完整智能体能力。其核心特色为多模态交互混合智能体能力，能够感知真实世界场景、读取屏幕并操作GUI、基于视觉参考生成代码、端到端导航移动应用。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.8-27b",
+      "canonical_slug": "qwen/qwen-3.8-27b",
+      "object": "model",
+      "name": "Qwen 3.8 27B",
+      "created": 1786924800,
+      "description": "",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": null,
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.8-flash",
+      "canonical_slug": "qwen/qwen-3.8-flash",
+      "object": "model",
+      "name": "Qwen 3.8 Flash",
+      "created": 1787702400,
+      "description": "Qwen3.8-Flash是通义千问的多模态大模型，兼具强大的理解与生成能力和出色的响应速度。模型原生支持百万级上下文窗口，能给出准确、高质量的结果。同时兼容OpenAI与Anthropic主流接口协议，可无缝接入Claude Code、Codex等开发者工具，是开发者和企业在AI应用中兼顾效果与效率的理想选择。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen-3.8-max",
+      "canonical_slug": "qwen/qwen-3.8-max",
+      "object": "model",
+      "name": "Qwen 3.8 Max",
+      "created": 1785628800,
+      "description": "基于 Qwen3.5 的架构基础，Qwen3.8 在编码、专业工作、研究和长期任务等方面均实现了显著提升。除了能够解答更复杂的问题之外，Qwen3.8 还以更高的可靠性完成复杂的多步骤任务。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "max_tokens",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p",
+        "web_search_options"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "canonical_slug": "qwen/qwen4-35b-a3b",
+      "object": "model",
+      "name": "Qwen4-35B-A3B",
+      "created": 1796342400,
+      "description": "Qwen4-35B-A3B 是 Qwen4 系列的开源多模态模型，采用稀疏 MoE 架构，总参数 350 亿、每步激活约 30 亿，支持 100 万 Token 上下文、文本/图像/视频输入并输出文本。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "canonical_slug": "qwen/qwen4-max",
+      "object": "model",
+      "name": "Qwen4 Max",
+      "created": 1794787200,
+      "description": "Qwen4-Max 是通义千问新一代旗舰多模态模型，融合文本生成、图片与视频理解及深度思考能力，适用于编程开发、办公、前端设计与复杂智能体任务。模型支持联网搜索、工具调用和结构化输出，兼容 OpenAI 与 Anthropic API，帮助开发者构建具备多模态理解与任务执行能力的智能应用",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "qwen"
+    },
+    {
+      "id": "stepfun/step-3.7-flash",
+      "canonical_slug": "stepfun/step-3.7-flash",
+      "object": "model",
+      "name": "Step 3.7 Flash",
+      "created": 1780012800,
+      "description": "阶跃星辰旗舰多模态推理模型。基于198B总参数/11B激活参数的稀疏MoE架构，原生支持图片和视频理解。支持三档推理强度（low/medium/high），适用于智能体、代码与多模态场景。",
+      "context_length": 256000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "stepfun"
+    },
+    {
+      "id": "stepfun/step-5",
+      "canonical_slug": "stepfun/step-5",
+      "object": "model",
+      "name": "Step 5",
+      "created": 1796083200,
+      "description": "Step 5 是阶跃星辰面向 Agentic Work 打造的最新旗舰模型，在模型智能、任务执行效率和设计审美等方面全面升级，能够以更低的 Token 消耗和任务成本完成复杂工作，在软件工程、专业办公、网页设计、3D 场景构建及交互式应用开发等场景中表现出色，在科学推理、网络安全和 AI 模型研发等前沿领域也取得显著进展。",
+      "context_length": 1024000,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens"],
+      "owned_by": "stepfun"
+    },
+    {
+      "id": "stepfun/step-5-preview",
+      "canonical_slug": "stepfun/step-5-preview",
+      "object": "model",
+      "name": "Step 5 Preview",
+      "created": 1789862400,
+      "description": "",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "stop",
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "stepfun"
+    },
+    {
+      "id": "teleai/xing4.1-preview",
+      "canonical_slug": "teleai/xing4.1-preview",
+      "object": "model",
+      "name": "Xing4.1-Preview",
+      "created": 1795392000,
+      "description": "",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "teleai"
+    },
+    {
+      "id": "tencent/hy4",
+      "canonical_slug": "tencent/hy4",
+      "object": "model",
+      "name": "HY4",
+      "created": 1793750400,
+      "description": "腾讯混元 Hy4 正式版，MoE 总参数 770B、激活参数 49B，支持文本、图片、视频理解，1M 上下文，面向 Agent、Coding 与真实生产力场景。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "presence_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "tencent"
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "canonical_slug": "tencent/hy4-flash",
+      "object": "model",
+      "name": "HY4 Flash",
+      "created": 1794787200,
+      "description": "腾讯混元 Hy4 flash，MoE 总参数 224B、激活参数 12B，原生支持文本与图片输入、1M 上下文，主打日常工作的高性价比与高吞吐。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["image", "text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "presence_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "tencent"
+    },
+    {
+      "id": "tencent/hy4-preview",
+      "canonical_slug": "tencent/hy4-preview",
+      "object": "model",
+      "name": "Hy4 preview",
+      "created": 1787875200,
+      "description": "",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": null,
+      "owned_by": "tencent"
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-flash",
+      "canonical_slug": "xiaomi/mimo-v2.6-flash",
+      "object": "model",
+      "name": "MiMo-V2.6-Flash",
+      "created": 1790035200,
+      "description": "",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["audio", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "xiaomi"
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "canonical_slug": "xiaomi/mimo-v2.6-pro",
+      "object": "model",
+      "name": "MiMo-V2.6-Pro",
+      "created": 1790035200,
+      "description": "",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["audio", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "xiaomi"
+    },
+    {
+      "id": "z-ai/glm-5",
+      "canonical_slug": "z-ai/glm-5",
+      "object": "model",
+      "name": "GLM 5",
+      "created": 1770854400,
+      "description": "GLM-5 是智谱的基座模型，面向 Agentic Engineering 打造，能够在复杂系统工程与长程 Agent 任务中提供可靠生产力。在 Coding 与 Agent 能力上取得开源 SOTA 表现，真实编程场景使用体感逼近 Claude Opus 4.5。参数规模扩展至 744B（激活 40B），首次集成 DeepSeek Sparse Attention。",
+      "context_length": 200000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.1",
+      "canonical_slug": "z-ai/glm-5.1",
+      "object": "model",
+      "name": "GLM 5.1",
+      "created": 1775520000,
+      "description": "GLM-5.1 是智谱面向智能体工程推出的新一代旗舰模型。它被设计为可以持续运行数小时甚至更久，并且在运行过程中不断改进自己的策略一一运行时间越长，结果越好。",
+      "context_length": 200000,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.2",
+      "canonical_slug": "z-ai/glm-5.2",
+      "object": "model",
+      "name": "GLM 5.2",
+      "created": 1781568000,
+      "description": "GLM-5.2 是智谱迄今能力最强的开源模型，面向长程智能体工程打造，并支持真正可用的 1M token 上下文窗口。它能在超长任务中完整保持项目状态，减少反复压缩和丢弃上下文的损耗——任务越长，越能记得住、推得动。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "max_tokens",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p"
+      ],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "canonical_slug": "z-ai/glm-5.3",
+      "object": "model",
+      "name": "GLM 5.3",
+      "created": 1787097600,
+      "description": "GLM-5.3 是智谱最新旗舰模型，复杂软件工程与 Agent 任务能力全面进阶。使用与 GLM-5.2 相同的基础模型（744B/40B active），所有提升均来自后训练。编程能力较 GLM-5.2 提升 50%，在 Terminal Bench 3.0 等基准达到开源 SOTA。涌现网络安全能力，漏洞利用类基准得分达 GLM-5.2 两倍以上。默认启用思考功能（reasoning_effort: low/high/max）。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "stop",
+        "temperature",
+        "top_p"
+      ],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "canonical_slug": "z-ai/glm-5.3-flash",
+      "object": "model",
+      "name": "GLM 5.3 Flash",
+      "created": 1787702400,
+      "description": "GLM-5 系列首个原生多模态模型，采用稀疏注意力与线性注意力混合架构（总参 320B，激活 18B）。原生融入视觉能力，能主动观察界面、渲染结果与交互反馈，在 Coding/Office/金融/法律等专业工作流中交付高质量成品。定价为 GLM-5.3 的 1/10。",
+      "context_length": 1048576,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.3-flashx",
+      "canonical_slug": "z-ai/glm-5.3-flashx",
+      "object": "model",
+      "name": "GLM 5.3 Flash X",
+      "created": 1789689600,
+      "description": "",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["max_tokens", "stop", "temperature", "top_p"],
+      "owned_by": "z-ai"
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "canonical_slug": "z-ai/glm-5.4",
+      "object": "model",
+      "name": "GLM 5.4",
+      "created": 1795392000,
+      "description": "GLM-5.4 是智谱首款采用 Loop Transformer 架构的旗舰模型，智能水平达到 2-3T 级模型。新增原生视觉理解能力，支持图像、视频、文件与文本输入，并将编程能力拓展到视频制作、游戏开发、3D 建模和机械设计。上下文窗口 1M，最大输出 128K，支持思考模式、流式输出、工具调用、上下文缓存与结构化输出。",
+      "context_length": 1000000,
+      "architecture": {
+        "input_modalities": ["file", "image", "text", "video"],
+        "output_modalities": ["text"],
+        "tokenizer": "",
+        "instruct_type": "none"
+      },
+      "supported_parameters": ["stop", "temperature", "top_p"],
+      "owned_by": "z-ai"
+    }
+  ],
+  "total_count": 46,
+  "links": { "next": null }
+}

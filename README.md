@@ -32,6 +32,10 @@ Use when compressing, shortening, or simplifying an existing Agent Skill or its 
 
 Use when the user asks to commit changes and/or summarize the current session - or when wrapping up a conversation that involved code or file edits.
 
+### [`connect-opencode-provider`](skills/connect-opencode-provider/SKILL.md)
+
+Use when connecting an OpenAI-compatible API relay or proxy as an OpenCode provider, saving its API key, or syncing its /models list into opencode.json or opencode.jsonc.
+
 ### [`developing-ansible`](skills/developing-ansible/SKILL.md)
 
 Use when writing, reviewing, or refactoring Ansible playbooks, roles, collections, inventories, tasks, or Molecule tests, or when developing custom filter/test plugins or setting up the control-node environment.

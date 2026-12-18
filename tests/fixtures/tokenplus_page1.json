@@ -1,0 +1,30 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "text-fast",
+      "name": "Fast Text",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "tokenplus",
+      "context_length": 128000,
+      "max_output_tokens": 16384,
+      "architecture": {
+        "input_modalities": ["text", "file"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["tools", "temperature"]
+    },
+    {
+      "id": "vision-lite",
+      "object": "model",
+      "context_length": 4096,
+      "architecture": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["temperature"]
+    }
+  ],
+  "total_count": 4
+}

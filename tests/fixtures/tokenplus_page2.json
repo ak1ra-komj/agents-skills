@@ -1,0 +1,22 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "no-context",
+      "object": "model",
+      "architecture": {
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["tools"]
+    },
+    {
+      "id": "embedding-skipped",
+      "object": "model",
+      "architecture": {
+        "output_modalities": ["embedding"]
+      },
+      "supported_parameters": ["embedding"]
+    }
+  ],
+  "total_count": 4
+}
