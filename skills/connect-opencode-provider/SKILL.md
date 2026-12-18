@@ -23,61 +23,75 @@ target provider in the existing config.
 
 ## Workflow
 
-1. Use `--dry-run --show-models --json` first when the base URL is uncertain, the
-   relay has many models, or the user wants to preview before writing:
+### 1. Preview the model list
 
-   ```bash
-   RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
-     --base-url '<relay-base-url>' \
-     --api-key-env RELAY_API_KEY \
-     --dry-run --show-models --json
-   ```
+Use `--dry-run --show-models --json` first when the base URL is uncertain, the
+relay has many models, or the user wants to preview before writing:
 
-2. Run the sync without `--dry-run` to write the key and config:
+```bash
+RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
+  --base-url '<relay-base-url>' \
+  --api-key-env RELAY_API_KEY \
+  --dry-run --show-models --json
+```
 
-   ```bash
-   RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
-     --base-url '<relay-base-url>' \
-     --api-key-env RELAY_API_KEY \
-     --json
-   ```
+### 2. Sync the provider
 
-   Pass the API key through `--api-key-env` (set the variable for that command)
-   or `--api-key-file PATH`. Use `--api-key` only when neither is practical.
-   After a successful sync, the key is saved as `<provider-id>.key` beside the
-   config and later runs can omit the key flags to reuse it.
+Run the sync without `--dry-run` to write the key and config:
 
-3. Read the JSON result:
-   - `ok`, `providerId`, `providerName`, `baseUrl`, `configPath`, `keyPath`
-   - `modelCount`, `skippedModels`, `metadata`, `warnings`
-   - Report the provider name/id, model count, config path, and any warnings. Do
-     not print the key. Tell the user to restart OpenCode if the provider does
-     not appear.
+```bash
+RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
+  --base-url '<relay-base-url>' \
+  --api-key-env RELAY_API_KEY \
+  --json
+```
 
-4. On failure, use the exit code and `error.code`:
-   - exit 2: `config_invalid`, `config_conflict`, `api_key_missing`,
-     `invalid_base_url`, `invalid_provider_id`, `model_not_found` - fix the
-     input or ask the user.
-   - exit 3: `auth_failed` - ask the user to recheck or regenerate the key.
-   - exit 4: `relay_unreachable`, `relay_http_error`,
-     `relay_invalid_response`, `verify_failed` - confirm the base URL, network,
-     or whether the relay supports OpenAI Chat Completions.
-   - exit 5: `no_text_models` - the key has no usable text chat models, or the
-     relay is not OpenAI-compatible.
-   - Relay, auth, and verification failures write nothing; an unparseable
-     existing config is backed up before reporting the error.
+Pass the API key through `--api-key-env` (set the variable for that command) or
+`--api-key-file PATH`. Use `--api-key` only when neither is practical. After a
+successful sync, the key is saved as `<provider-id>.key` beside the config and
+later runs can omit the key flags to reuse it.
 
-5. To verify that a model actually answers before writing, add
-   `--verify-model <model-id>`. It sends one minimal non-streaming chat completion
-   and consumes a small amount of quota. Use it when `/models` works but chat may
-   not, or when the user asks for verification. Choose the model id from the
-   dry-run `models` list.
+### 3. Review the result
 
-6. If the provider already exists, rerunning updates its base URL, API key, and
-   model list in place. For another relay, rerun with its `--base-url`. Provider
-   ids are derived from the host; override with `--provider-id` and
-   `--provider-name` when needed. Existing unrelated providers, settings, and
-   top-level keys are preserved.
+Read the JSON result:
+
+- `ok`, `providerId`, `providerName`, `baseUrl`, `configPath`, `keyPath`
+- `modelCount`, `skippedModels`, `metadata`, `warnings`
+- Report the provider name/id, model count, config path, and any warnings. Do
+  not print the key. Tell the user to restart OpenCode if the provider does not
+  appear.
+
+### 4. Handle failures
+
+On failure, use the exit code and `error.code`:
+
+- exit 2: `config_invalid`, `config_conflict`, `api_key_missing`,
+  `invalid_base_url`, `invalid_provider_id`, `model_not_found` - fix the input
+  or ask the user.
+- exit 3: `auth_failed` - ask the user to recheck or regenerate the key.
+- exit 4: `relay_unreachable`, `relay_http_error`,
+  `relay_invalid_response`, `verify_failed` - confirm the base URL, network, or
+  whether the relay supports OpenAI Chat Completions.
+- exit 5: `no_text_models` - the key has no usable text chat models, or the
+  relay is not OpenAI-compatible.
+- Relay, auth, and verification failures write nothing; an unparseable existing
+  config is backed up before reporting the error.
+
+### 5. Verify a model (optional)
+
+To verify that a model actually answers before writing, add
+`--verify-model <model-id>`. It sends one minimal non-streaming chat completion
+and consumes a small amount of quota. Use it when `/models` works but chat may
+not, or when the user asks for verification. Choose the model id from the dry-run
+`models` list.
+
+### 6. Update an existing provider
+
+If the provider already exists, rerunning updates its base URL, API key, and
+model list in place. For another relay, rerun with its `--base-url`. Provider ids
+are derived from the host; override with `--provider-id` and `--provider-name`
+when needed. Existing unrelated providers, settings, and top-level keys are
+preserved.
 
 ## Options
 
