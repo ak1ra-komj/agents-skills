@@ -58,7 +58,7 @@ non-chat markers are skipped. The categories are embeddings, rerankers,
 moderation, speech/audio/realtime, transcription, image/video generation, and
 common embedding families such as `bge`, `m3e`, `e5`, and `gte`. This is a
 best-effort heuristic: relays that omit metadata can still expose ambiguous
-non-chat model ids. Use `--show-models` and `skippedModels` to review the result.
+non-chat model ids. Review `skippedModels` in the script output.
 
 ## Pagination
 
@@ -94,8 +94,8 @@ errors when no candidate succeeds.
   not work with the OpenCode `openai-compatible` provider.
 - Capability detection is only as reliable as the relay's metadata. Relays
   without metadata get `tools=true`, text modalities, and no `limit`.
-- `--verify-model` checks one minimal non-streaming Chat Completions request. It
-  does not test tool calls, streaming, or every model in the list.
+- The script only reads `GET /models` and prints JSON; it does not write config
+  or key files and does not test Chat Completions, tool calls, or streaming.
 
 ## Relationship to models.dev
 

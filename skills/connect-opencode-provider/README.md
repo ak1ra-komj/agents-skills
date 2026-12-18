@@ -2,8 +2,9 @@
 
 Connect an OpenAI-compatible API relay that is not in OpenCode's built-in
 `/connect` catalog. The bundled Python script probes the API base URL, fetches
-`/models`, saves the API key beside the config, and updates only that provider in
-`opencode.json` or `opencode.jsonc`.
+`/models`, and prints an OpenCode V2 provider entry as JSON; the agent then
+merges it into `opencode.json` or `opencode.jsonc` and saves the API key beside
+the config.
 
 ## Requirements
 
@@ -32,7 +33,7 @@ https://raw.githubusercontent.com/ak1ra-komj/agents-skills/master/skills/connect
 
 如果这个中转站之前已经配置过, 就更新现有的 provider 配置和模型列表, 并保留其他 provider 和设置.
 
-按 skill 的流程处理: 先运行 --dry-run --show-models --json 给我确认, 再写入配置. 不要回显我的 API key.
+按 skill 的流程处理: 先运行脚本获取模型列表并把要修改的 provider、模型数量和配置文件路径给我确认, 再备份并合并到 OpenCode 配置, 同时保存 key 文件. 不要回显我的 API key.
 
 中转站 base URL: <base-url>
 API key: <api-key>

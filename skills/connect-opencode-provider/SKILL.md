@@ -5,123 +5,138 @@ description: Use when connecting an OpenAI-compatible API relay or proxy as an O
 
 # connect-opencode-provider
 
-Connect an OpenAI-compatible relay as an OpenCode V2 provider with the bundled
-`scripts/connect_provider.py` script. Run the script from this skill directory or
-use its absolute path. Use this when the relay is not available through OpenCode's
-built-in `/connect` provider catalog. The script probes the base URL, fetches and
-normalizes `/models`, stores the API key in a sidecar file, and updates only the
-target provider in the existing config.
+Connect an OpenAI-compatible relay as an OpenCode V2 provider. Use this when the
+relay is not available through OpenCode's built-in `/connect` provider catalog.
+
+The bundled `scripts/connect_provider.py` script probes the base URL, fetches
+and normalizes `/models`, and prints a complete `providers.<id>` entry plus
+summary as JSON. It does not read or write OpenCode config files or API keys.
+You (the agent) merge the provider entry, write the API key sidecar file, and
+handle backups and atomic writes.
+
+Run the script from this skill directory or use its absolute path.
 
 ## Prerequisites
 
-- The agent can run local shell commands and edit files in the user's OpenCode
-  config directory.
-- Python 3.11+ is available as `python3`, `py -3`, or `uv run python`. If no
-  Python runtime is available, ask the user before installing one.
-- Get the relay API base URL (usually ending in `/v1`) and API key from the user.
-  Ask for missing values only. Do not repeat the API key in replies or summaries.
+- Local shell and filesystem access to the user's OpenCode config directory.
+- Python 3.11+ available as `python3`, `py -3`, or `uv run python`. If no Python
+  runtime is available, ask the user before installing one.
+- The relay API base URL (usually ending in `/v1`) and API key. Ask for missing
+  values only. Do not repeat the API key in replies or summaries.
+
+## Config Path
+
+Resolve the OpenCode config before starting:
+
+1. Use a user-provided path if given; otherwise check `OPENCODE_CONFIG`, then
+   `~/.config/opencode/opencode.json` and `opencode.jsonc`.
+2. If both `opencode.json` and `opencode.jsonc` exist, ask the user which one to
+   edit.
+3. If neither exists, plan to create `opencode.json` with
+   `{"$schema": "https://opencode.ai/config.json"}`.
+4. Read the existing config to find whether this relay is already configured.
+   If so, reuse its provider id and name, and reuse `<provider-id>.key` beside
+   the config unless the user supplied a new key.
 
 ## Workflow
 
-### 1. Preview the model list
+### 1. Fetch the provider entry
 
-Use `--dry-run --show-models --json` first when the base URL is uncertain, the
-relay has many models, or the user wants to preview before writing:
-
-```bash
-RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
-  --base-url '<relay-base-url>' \
-  --api-key-env RELAY_API_KEY \
-  --dry-run --show-models --json
-```
-
-### 2. Sync the provider
-
-Run the sync without `--dry-run` to write the key and config:
+Pass the API key through the default `PROVIDER_API_KEY` environment variable or
+`--api-key-file PATH`. Use `--api-key` only when neither is practical.
 
 ```bash
-RELAY_API_KEY='<key>' python3 scripts/connect_provider.py \
+PROVIDER_API_KEY='<key>' python3 scripts/connect_provider.py \
   --base-url '<relay-base-url>' \
-  --api-key-env RELAY_API_KEY \
-  --json
+  --provider-id '<provider-id>'
 ```
 
-Pass the API key through `--api-key-env` (set the variable for that command) or
-`--api-key-file PATH`. Use `--api-key` only when neither is practical. After a
-successful sync, the key is saved as `<provider-id>.key` beside the config and
-later runs can omit the key flags to reuse it.
+Pass `--provider-name '<name>'` when preserving an existing display name or when
+the derived name is unclear. Redirect stdout to a temporary JSON file if the
+model list is large, then read its summary fields.
 
-### 3. Review the result
+### 2. Review the JSON result
 
-Read the JSON result:
+The script prints one JSON document:
 
-- `ok`, `providerId`, `providerName`, `baseUrl`, `configPath`, `keyPath`
+- `ok`, `baseUrl`, `providerId`, `providerName`, `keyFileName`, `provider`
 - `modelCount`, `skippedModels`, `metadata`, `warnings`
-- Report the provider name/id, model count, config path, and any warnings. Do
-  not print the key. Tell the user to restart OpenCode if the provider does not
-  appear.
+- `provider` is the complete `providers.<providerId>` object with `name`,
+  `package`, `settings.baseURL`, `settings.apiKey` set to
+  `{file:<providerId>.key}`, and normalized `models`
 
-### 4. Handle failures
+Check `skippedModels` and `warnings`; report missing metadata or skipped models
+when relevant. Never print the API key. The script writes no files, so no change
+has been made yet.
 
-On failure, use the exit code and `error.code`:
+### 3. Handle failures
 
-- exit 2: `config_invalid`, `config_conflict`, `api_key_missing`,
-  `invalid_base_url`, `invalid_provider_id`, `model_not_found` - fix the input
-  or ask the user.
+Use the exit code and `error.code`:
+
+- exit 2: `invalid_arguments`, `api_key_missing`, `invalid_base_url`,
+  `invalid_provider_id` - fix the input or ask the user.
 - exit 3: `auth_failed` - ask the user to recheck or regenerate the key.
 - exit 4: `relay_unreachable`, `relay_http_error`,
-  `relay_invalid_response`, `verify_failed` - confirm the base URL, network, or
-  whether the relay supports OpenAI Chat Completions.
+  `relay_invalid_response` - confirm the base URL, network, or whether the relay
+  supports OpenAI-compatible `GET /models`.
 - exit 5: `no_text_models` - the key has no usable text chat models, or the
   relay is not OpenAI-compatible.
-- Relay, auth, and verification failures write nothing; an unparseable existing
-  config is backed up before reporting the error.
 
-### 5. Verify a model (optional)
+Nothing has been written on failure. Do not edit the config or key file.
 
-To verify that a model actually answers before writing, add
-`--verify-model <model-id>`. It sends one minimal non-streaming chat completion
-and consumes a small amount of quota. Use it when `/models` works but chat may
-not, or when the user asks for verification. Choose the model id from the dry-run
-`models` list.
+### 4. Write the API key sidecar
 
-### 6. Update an existing provider
+Write the trimmed API key to `<config-dir>/<keyFileName>` with no extra content.
+On POSIX set mode `0600`; on Windows keep it inside the user profile directory
+and do not copy it elsewhere. The config must reference it via
+`{file:<keyFileName>}`, never contain the raw key. Do not echo the key in
+commands or responses when a file or environment variable can be used.
 
-If the provider already exists, rerunning updates its base URL, API key, and
-model list in place. For another relay, rerun with its `--base-url`. Provider ids
-are derived from the host; override with `--provider-id` and `--provider-name`
-when needed. Existing unrelated providers, settings, and top-level keys are
-preserved.
+### 5. Merge the provider into OpenCode config
+
+Before changing an existing config, create a timestamped backup beside it
+(for example `opencode.json.<timestamp>.bak`). Then:
+
+- If the config does not exist, create it with `$schema` and the new provider:
+  `{"$schema": "https://opencode.ai/config.json", "providers": {"<id>": ...}}`.
+- Otherwise preserve all unrelated top-level keys, other providers, and unknown
+  fields. Add or update only `providers.<providerId>`: set `name`, `package`,
+  `settings.baseURL`, `settings.apiKey`, and `models` from the script result;
+  keep other existing keys under that provider and its `settings` (for example
+  custom headers or timeouts).
+- Remove a legacy V1 `provider.<providerId>` entry if one exists while keeping
+  other legacy entries; remove `provider` only if it becomes empty.
+- For plain JSON, parse, merge, and write atomically via a temporary file in the
+  same directory and a replace operation, preserving the existing file mode.
+- If the config contains comments or trailing commas, prefer a targeted edit
+  that preserves unrelated text and comments over parsing and re-serializing
+  the whole file. Validate the result afterward.
+- If the existing config is malformed, stop, keep a backup, and report the parse
+  error; never overwrite it.
+
+Before writing, tell the user the provider id/name, model count, config path,
+key path, and warnings. Write only after that summary; if the user asked to
+review first, wait for confirmation.
+
+### 6. Verify and report
+
+Re-read the written config and confirm the target provider exists and unrelated
+providers remain. If validation fails, restore the backup and report it. Report
+the provider id/name, model count, config path, and key path without echoing the
+key. Tell the user to restart OpenCode if the provider or models do not appear.
 
 ## Options
 
-| Option                 | Purpose                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| `--base-url URL`       | Relay API base URL; `/v1` is probed automatically. Required.                         |
-| `--api-key-env VAR`    | Read key from environment variable. Preferred.                                       |
-| `--api-key-file PATH`  | Read key from file.                                                                  |
-| `--api-key KEY`        | Inline key; visible in process and command history.                                  |
-| `--provider-id ID`     | Lowercase id matching `^[a-z0-9][a-z0-9._-]*$`.                                      |
-| `--provider-name NAME` | Display name; defaults to existing name or title-cased id.                           |
-| `--config PATH`        | Config file; defaults to `OPENCODE_CONFIG` or `~/.config/opencode/opencode.json(c)`. |
-| `--dry-run`            | Fetch and plan without writing files.                                                |
-| `--show-models`        | Include normalized models in JSON output.                                            |
-| `--verify-model MODEL` | Send a minimal chat completion before writing.                                       |
-| `--page-size N`        | Models per pagination page, 1-1000 (default 1000).                                   |
-| `--timeout SECONDS`    | HTTP timeout (default 30).                                                           |
-| `--json`               | Print machine-readable JSON.                                                         |
-
-## What the script writes
-
-- Provider entry under `providers.<provider-id>` using
-  `@opencode/ai/providers/openai-compatible`.
-- `settings.baseURL` set to the probed base URL and `settings.apiKey` set to
-  `{file:<provider-id>.key}`.
-- Model definitions with `name`, `capabilities.tools`, `capabilities.input`,
-  `capabilities.output`, and `limit` when context length metadata exists.
-- `<provider-id>.key` beside the config, with mode 0600 on POSIX.
-- A timestamped backup when existing JSONC comments or trailing commas would be
-  removed, or when parsing fails.
+| Option                 | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `--base-url URL`       | Relay API base URL; `/v1` is probed automatically. Required.     |
+| `--provider-id ID`     | Lowercase id matching `^[a-z0-9][a-z0-9._-]*$`.                  |
+| `--provider-name NAME` | Display name; defaults to a title-cased id.                      |
+| `--api-key-env VAR`    | Read key from environment variable (default `PROVIDER_API_KEY`). |
+| `--api-key-file PATH`  | Read key from a file.                                            |
+| `--api-key KEY`        | Inline key; visible in process and command history.              |
+| `--page-size N`        | Models per pagination page, 1-1000 (default 1000).               |
+| `--timeout SECONDS`    | HTTP timeout (default 30).                                       |
 
 ## Safety and limits
 
@@ -135,13 +150,12 @@ preserved.
   explicit unsupported signal.
 - Non-text models are excluded from `output_modalities` when present, otherwise
   by model id keywords. Review `skippedModels` if an expected model is missing.
-- The relay must support OpenAI-compatible `GET /models` and, for real use, Chat
-  Completions. `/models` working does not prove tool calling works.
+- The script only reads `GET /models`. It does not verify Chat Completions,
+  streaming, or tool calls. `/models` working does not prove tool calling works.
 - The API key enters the agent conversation and tool logs. Recommend a per-user
-  or quota-limited relay key, never echo the key, and point out that it is stored
-  in the sidecar file next to the config.
-- The default config lookup checks `opencode.json` and `opencode.jsonc`; if both
-  exist, pass `--config` explicitly.
+  or quota-limited relay key, never echo the key, and keep the sidecar file
+  private.
+- If `opencode.json` and `opencode.jsonc` both exist, do not guess; ask the user.
 
 ## Reference
 
